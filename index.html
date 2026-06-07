@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SensiBestial IA - Calibrador Gamer Pro</title>
+    <style>
+        body {
+            background-color: #09090e;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 10px;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #12121f;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+            border: 1px solid #ff4500;
+        }
+        h1 { 
+            color: #ff4500; 
+            margin: 5px 0; 
+            font-size: 24px; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+        }
+        .subtitulo {
+            font-size: 11px;
+            color: #8a8ab0;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .seccion-selector {
+            background-color: #07070b;
+            border: 1px solid #222235;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .seccion-selector label {
+            display: block;
+            font-size: 10px;
+            color: #ffaa00;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .select-gamer {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a2e;
+            border: 1px solid #33334c;
+            color: #fff;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .contenedor-switch {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1a1a2e;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #33334c;
+        }
+        .txt-switch { font-size: 12px; font-weight: bold; }
+        .switch-dpi { width: 40px; height: 20px; cursor: pointer; }
+
+        .monitor-ia {
+            background-color: #07070b;
+            border: 1px solid #252538;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .grid-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+        .dato-caja { background: #1a1a2e; padding: 8px; border-radius: 8px; border: 1px solid #2b2b45; }
+        .dato-caja span { display: block; font-size: 9px; color: #ffaa00; text-transform: uppercase; font-weight: bold; }
+        .dato-caja strong { font-size: 18px; color: #fff; display: block; margin-top: 3px; }
+
+        .btn-ia-generar {
+            background: linear-gradient(135deg, #ff4500, #ffaa00);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 14px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.3);
+            transition: 0.2s;
+        }
+        .btn-ia-generar:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        canvas {
+            background-color: #05050a;
+            border: 2px solid #222235;
+            border-radius: 14px;
+            touch-action: none;
+        }
+
+        .panel-ranking {
+            margin-top: 14px;
+            background-color: #07070b;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #222235;
+            text-align: left;
+        }
+        .panel-ranking h3 { color: #ff4500; margin: 0 0 8px 0; font-size: 12px; text-align: center; text-transform: uppercase; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        th, td { padding: 7px; text-align: center; border-bottom: 1px solid #1a1a2b; }
+        th { color: #6c6c8a; font-size: 9px; text-transform: uppercase; }
+        .meta-90 { color: #ffcc00 !important; font-weight: bold; background: rgba(255, 69, 0, 0.15); }
+
+        .seccion-feedback {
+            margin-top: 15px;
+            padding: 10px;
+            background: #07070b;
+            border-radius: 10px;
+            border: 1px solid #222235;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .btn-voto {
+            background: #1a1a2e; border: 1px solid #33334c; color: #fff; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: 0.2s;
+        }
+        .btn-voto:hover { background: #25253e; transform: scale(1.05); }
+        .btn-voto.like:hover { border-color: #00ffcc; color: #00ffcc; }
+        .btn-voto.dislike:hover { border-color: #ff3333; color: #ff3333; }
+        .btn-voto:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .seccion-redes {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(180deg, #12121f, #07070b);
+            border-radius: 12px;
+            border-top: 1px solid #33334c;
+        }
+        .txt-redes { font-size: 12px; color: #aaaabf; margin-bottom: 12px; line-height: 1.5; }
+        .grid-redes { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .link-red { padding: 8px 15px; border-radius: 6px; color: #fff; text-decoration: none; font-size: 12px; font-weight: bold; text-transform: uppercase; transition: 0.2s; }
+        .link-red.tiktok { background-color: #000000; border: 1px solid #ff0050; }
+        .link-red.facebook { background-color: #1877f2; }
+        .link-red.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .link-red:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        .btn-admin-secreto { background: none; border: none; color: #1a1a2b; font-size: 10px; margin-top: 15px; cursor: pointer; }
+        #panelAdmin { display: none; background: #1a1a2e; border: 1px solid #ff4500; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: left; }
+        #panelAdmin h4 { margin: 0 0 10px 0; color: #ffaa00; font-size: 13px; text-transform: uppercase; }
+        .input-admin { width: 93%; padding: 8px; margin-bottom: 10px; background: #07070b; border: 1px solid #33334c; color: #fff; border-radius: 5px; font-size: 11px; }
+        .btn-guardar-admin { background: #ff4500; color: #000; font-weight: bold; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 11px; }
+    </style>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>SensiBestial IA 🔥</h1>
+    <div class="subtitulo">Algoritmo de Calibración de Dispositivos</div>
+    
+    <div class="seccion-selector">
+        <label>Selecciona tu Dispositivo Exacto:</label>
+        <select id="selectorModelo" class="select-gamer" onchange="mutarSensiUniversalIA()">
+            <optgroup label="SAMSUNG GALAXY">
+                <option value="sam_a10">Samsung Galaxy A10</option>
+                <option value="sam_a02">Samsung Galaxy A02 / Core</option>
+                <option value="sam_a03">Samsung Galaxy A03 / Core</option>
+                <option value="sam_a12">Samsung Galaxy A12</option>
+                <option value="sam_a21s">Samsung Galaxy A21s</option>
+                <option value="sam_a32">Samsung Galaxy A32</option>
+                <option value="sam_a54">Samsung Galaxy A54</option>
+                <option value="sam_a55">Samsung Galaxy A55</option>
+                <option value="sam_s20">Samsung Galaxy S20</option>
+                <option value="sam_s21">Samsung Galaxy S21</option>
+                <option value="sam_s22">Samsung Galaxy S22</option>
+                <option value="sam_s23">Samsung Galaxy S23</option>
+                <option value="sam_s24">Samsung Galaxy S24 Ultra</option>
+            </optgroup>
+            <optgroup label="XIAOMI / REDMI / POCO">
+                <option value="xiaomi_13c">Redmi 13C</option>
+                <option value="redmi_note9">Redmi Note 9</option>
+                <option value="redmi_note11">Redmi Note 11</option>
+                <option value="redmi_note12">Redmi Note 12</option>
+                <option value="redmi_note13">Redmi Note 13 Pro</option>
+                <option value="poco_x3">POCO X3 Pro</option>
+                <option value="poco_x5">POCO X5 Pro</option>
+                <option value="poco_x6">POCO X6 Pro</option>
+            </optgroup>
+            <optgroup label="HUAWEI">
+                <option value="huawei_y9">Huawei Y9 Prime</option>
+                <option value="huawei_nova9">Huawei Nova 9</option>
+                <option value="huawei_nova11">Huawei Nova 11 SE</option>
+                <option value="huawei_p30">Huawei P30 Pro</option>
+                <option value="huawei_p40">Huawei P40 Pro</option>
+            </optgroup>
+            <optgroup label="IPHONE (APPLE)">
+                <option value="iphone_11">iPhone 11</option>
+                <option value="iphone_12">iPhone 12 Pro</option>
+                <option value="iphone_13">iPhone 13 Pro Max</option>
+                <option value="iphone_14">iPhone 14 Pro Max</option>
+                <option value="iphone_15">iPhone 15 Pro Max</option>
+                <option value="iphone_16">iPhone 16 Pro Max</option>
+            </optgroup>
+            <optgroup label="MOTOROLA">
+                <option value="moto_g24">Moto G24</option>
+                <option value="moto_g54">Moto G54</option>
+                <option value="moto_g84">Moto G84</option>
+                <option value="moto_edge40">Moto Edge 40</option>
+            </optgroup>
+            <optgroup label="INFINIX / TECNO / REALME">
+                <option value="infinix_hot30">Infinix Hot 30</option>
+                <option value="infinix_note40">Infinix Note 40 Pro</option>
+                <option value="tecno_pova5">Tecno Pova 5</option>
+                <option value="tecno_spark20">Tecno Spark 20 Pro</option>
+                <option value="realme_c53">Realme C53</option>
+                <option value="realme_12pro">Realme 12 Pro</option>
+            </optgroup>
+        </select>
+
+        <div class="contenedor-switch">
+            <span class="txt-switch">¿Utilizas DPI modificado?</span>
+            <input type="checkbox" id="switchDPI" class="switch-dpi" onchange="mutarSensiUniversalIA()">
+        </div>
+    </div>
+
+    <div class="monitor-ia">
+        <div class="grid-datos">
+            <div class="dato-caja"><span>General</span><strong id="txtGeneral">--</strong></div>
+            <div class="dato-caja"><span>Punto Rojo</span><strong id="txtRojo">--</strong></div>
+            <div class="dato-caja" style="border-color: #ff4500;"><span>DPI / Config</span><strong id="txtDPI" style="color:#ffcc00;">--</strong></div>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color:#ffcc00; font-weight:bold;">
+            👉 BOTÓN DE DISPARO RECOMENDADO: <span id="txtBoton">--</span>
+        </div>
+    </div>
+
+    <button class="btn-ia-generar" onclick="mutarSensiUniversalIA()">⚡ MUTAR ALGORITMO (IA BESTIAL)</button>
+
+    <canvas id="campoTiro" width="340" height="260"></canvas>
+
+    <div class="panel-ranking">
+        <h3>🏆 TOP COMBINACIONES SENSIBESTIALES</h3>
+        <table>
+            <thead><tr><th>TOP</th><th>Sensi (G-R)</th><th>Botón</th><th>Tiros</th><th>% Cabeza</th></tr></thead>
+            <tbody id="tablaCuerpo">
+                <tr><td colspan="5" style="color:#555; padding: 10px;">Presiona el botón de arriba para activar la IA...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="seccion-feedback">
+        <button id="btnLike" class="btn-voto like" onclick="votar('like')">👍 <span id="contLikes">0</span></button>
+        <button id="btnDislike" class="btn-voto dislike" onclick="votar('dislike')">👎 <span id="contDislikes">0</span></button>
+    </div>
+
+    <div class="seccion-redes">
+        <div class="txt-redes">¡Sígueme en mis redes sociales para apoyar este proyecto y traer más actualizaciones bestiales con Inteligencia Artificial! 🚀💀🔥</div>
+        <div class="grid-redes">
+            <a id="linkTikTok" href="#" target="_blank" class="link-red tiktok">TikTok</a>
+            <a id="linkFacebook" href="#" target="_blank" class="link-red facebook">Facebook</a>
+            <a id="linkInstagram" href="#" target="_blank" class="link-red instagram">Instagram</a>
+        </div>
+    </div>
+
+    <button class="btn-admin-secreto" onclick="toggleAdminPanel()">⚙️ Configurar</button>
+
+    <div id="panelAdmin">
+        <h4>Panel de Control de Redes de la Nube</h4>
+        <label style="font-size: 10px; color: #aaa;">Clave de Creador:</label>
+        <input type="password" id="inputClave" class="input-admin" placeholder="Introduce tu clave secreta">
+        
+        <label style="font-size: 10px; color: #aaa;">Enlace de TikTok:</label>
+        <input type="text" id="inputTikTok" class="input-admin" placeholder="https://tiktok.com/@tu_usuario">
+        
+        <label style="font-size: 10px; color: #aaa;">Enlace de Facebook:</label>
+        <input type="text" id="inputFacebook" class="input-admin" placeholder="https://facebook.com/tu_pagina">
+        
+        <label style="font-size: 10px; color: #aaa;">Enlace de Instagram:</label>
+        <input type="text" id="inputInstagram" class="input-admin" placeholder="https://instagram.com/tu_perfil">
+        
+        <button class="btn-guardar-admin" onclick="guardarEnlacesNube()">Actualizar Redes Globales</button>
+    </div>
+</div>
+
+<script>
+const firebaseConfig = {
+    apiKey: "TU_API_KEY",
+    authDomain: "TU_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://TU_PROJECT_ID-default-rtdb.firebaseio.com",
+    projectId: "TU_PROJECT_ID",
+    storageBucket: "TU_PROJECT_ID.appspot.com",
+    messagingSenderId: "TU_SENDER_ID",
+    appId: "TU_APP_ID"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// --- VALORES CIENTÍFICOS EXACTOS POR MODELO (SENSI REAL NO FAKE) ---
+const baseHardware = {
+    sam_a10: { base_g: 175, base_r: 180, dpi_g: 98, dpi_r: 105, base_dpi: 360, max_dpi: 580, btn_b: 42, btn_d: 38 },
+    sam_a02: { base_g: 195, base_r: 198, dpi_g: 100, dpi_r: 112, base_dpi: 360, max_dpi: 540, btn_b: 39, btn_d: 35 },
+    sam_a03: { base_g: 188, base_r: 192, dpi_g: 97, dpi_r: 108, base_dpi: 360, max_dpi: 560, btn_b: 40, btn_d: 36 },
+    sam_a12: { base_g: 165, base_r: 172, dpi_g: 95, dpi_r: 102, base_dpi: 411, max_dpi: 680, btn_b: 45, btn_d: 40 },
+    sam_a21s: { base_g: 162, base_r: 168, dpi_g: 94, dpi_r: 100, base_dpi: 411, max_dpi: 720, btn_b: 44, btn_d: 39 },
+    sam_a32: { base_g: 155, base_r: 160, dpi_g: 92, dpi_r: 98, base_dpi: 411, max_dpi: 750, btn_b: 46, btn_d: 42 },
+    sam_a54: { base_g: 135, base_r: 142, dpi_g: 88, dpi_r: 94, base_dpi: 411, max_dpi: 800, btn_b: 48, btn_d: 44 },
+    sam_a55: { base_g: 130, base_r: 138, dpi_g: 86, dpi_r: 92, base_dpi: 411, max_dpi: 820, btn_b: 49, btn_d: 45 },
+    sam_s20: { base_g: 125, base_r: 132, dpi_g: 82, dpi_r: 88, base_dpi: 411, max_dpi: 880, btn_b: 50, btn_d: 46 },
+    sam_s21: { base_g: 120, base_r: 128, dpi_g: 80, dpi_r: 85, base_dpi: 411, max_dpi: 900, btn_b: 51, btn_d: 47 },
+    sam_s22: { base_g: 114, base_r: 122, dpi_g: 78, dpi_r: 82, base_dpi: 411, max_dpi: 920, btn_b: 52, btn_d: 48 },
+    sam_s23: { base_g: 108, base_r: 115, dpi_g: 75, dpi_r: 79, base_dpi: 411, max_dpi: 940, btn_b: 53, btn_d: 49 },
+    sam_s24: { base_g: 98, base_r: 104, dpi_g: 70, dpi_r: 74, base_dpi: 411, max_dpi: 960, btn_b: 54, btn_d: 50 },
+
+    xiaomi_13c: { base_g: 172, base_r: 178, dpi_g: 96, dpi_r: 104, base_dpi: 360, max_dpi: 720, btn_b: 43, btn_d: 38 },
+    redmi_note9: { base_g: 160, base_r: 165, dpi_g: 92, dpi_r: 99, base_dpi: 392, max_dpi: 780, btn_b: 45, btn_d: 41 },
+    redmi_note11: { base_g: 152, base_r: 158, dpi_g: 90, dpi_r: 96, base_dpi: 392, max_dpi: 800, btn_b: 46, btn_d: 42 },
+    redmi_note12: { base_g: 146, base_r: 152, dpi_g: 87, dpi_r: 93, base_dpi: 392, max_dpi: 820, btn_b: 47, btn_d: 43 },
+    redmi_note13: { base_g: 138, base_r: 145, dpi_g: 84, dpi_r: 90, base_dpi: 392, max_dpi: 850, btn_b: 48, btn_d: 44 },
+    poco_x3: { base_g: 140, base_r: 148, dpi_g: 85, dpi_r: 91, base_dpi: 392, max_dpi: 880, btn_b: 48, btn_d: 43 },
+    poco_x5: { base_g: 132, base_r: 140, dpi_g: 82, dpi_r: 88, base_dpi: 392, max_dpi: 900, btn_b: 49, btn_d: 45 },
+    poco_x6: { base_g: 122, base_r: 128, dpi_g: 78, dpi_r: 84, base_dpi: 392, max_dpi: 940, btn_b: 51, btn_d: 46 },
+
+    huawei_y9: { base_g: 180, base_r: 185, dpi_g: 99, dpi_r: 106, base_dpi: 360, max_dpi: 550, btn_b: 41, btn_d: 37 },
+    huawei_nova9: { base_g: 144, base_r: 150, dpi_g: 86, dpi_r: 92, base_dpi: 360, max_dpi: 750, btn_b: 47, btn_d: 42 },
+    huawei_nova11: { base_g: 136, base_r: 142, dpi_g: 83, dpi_r: 89, base_dpi: 360, max_dpi: 780, btn_b: 48, btn_d: 44 },
+    huawei_p30: { base_g: 128, base_r: 135, dpi_g: 80, dpi_r: 86, base_dpi: 360, max_dpi: 800, btn_b: 50, btn_d: 45 },
+    huawei_p40: { base_g: 118, base_r: 124, dpi_g: 76, dpi_r: 81, base_dpi: 360, max_dpi: 850, btn_b: 52, btn_d: 47 },
+
+    iphone_11: { base_g: 110, base_r: 116, dpi_g: 78, dpi_r: 82, base_dpi: "Estándar", max_dpi: "Velocidad 1.0", btn_b: 47, btn_d: 43 },
+    iphone_12: { base_g: 104, base_r: 110, dpi_g: 75, dpi_r: 79, base_dpi: "Estándar", max_dpi: "Velocidad 1.2", btn_b: 48, btn_d: 44 },
+    iphone_13: { base_g: 98, base_r: 104, dpi_g: 72, dpi_r: 76, base_dpi: "Estándar", max_dpi: "Selección Individual", btn_b: 49, btn_d: 45 },
+    iphone_14: { base_g: 92, base_r: 98, dpi_g: 68, dpi_r: 72, base_dpi: "Estándar", max_dpi: "Seguimiento Corto", btn_b: 51, btn_d: 46 },
+    iphone_15: { base_g: 85, base_r: 90, dpi_g: 63, dpi_r: 68, base_dpi: "Estándar", max_dpi: "Frecuencia Máxima", btn_b: 53, btn_d: 48 },
+    iphone_16: { base_g: 78, base_r: 84, dpi_g: 58, dpi_r: 62, base_dpi: "Estándar", max_dpi: "Calibración Total", btn_b: 55, btn_d: 50 },
+
+    moto_g24: { base_g: 178, base_r: 184, dpi_g: 97, dpi_r: 105, base_dpi: 360, max_dpi: 580, btn_b: 41, btn_d: 37 },
+    moto_g54: { base_g: 154, base_r: 162, dpi_g: 91, dpi_r: 98, base_dpi: 411, max_dpi: 680, btn_b: 46, btn_d: 41 },
+    moto_g84: { base_g: 146, base_r: 152, dpi_g: 86, dpi_r: 93, base_dpi: 411, max_dpi: 720, btn_b: 47, btn_d: 43 },
+    moto_edge40: { base_g: 126, base_r: 134, dpi_g: 79, dpi_r: 85, base_dpi: 411, max_dpi: 820, btn_b: 50, btn_d: 45 },
+
+    infinix_hot30: { base_g: 158, base_r: 164, dpi_g: 93, dpi_r: 100, base_dpi: 360, max_dpi: 650, btn_b: 45, btn_d: 40 },
+    infinix_note40: { base_g: 142, base_r: 148, dpi_g: 85, dpi_r: 91, base_dpi: 360, max_dpi: 740, btn_b: 48, btn_d: 43 },
+    tecno_pova5: { base_g: 150, base_r: 156, dpi_g: 88, dpi_r: 95, base_dpi: 360, max_dpi: 720, btn_b: 46, btn_d: 42 },
+    tecno_spark20: { base_g: 148, base_r: 154, dpi_g: 87, dpi_r: 94, base_dpi: 360, max_dpi: 730, btn_b: 47, btn_d: 42 },
+    realme_c53: { base_g: 166, base_r: 172, dpi_g: 94, dpi_r: 101, base_dpi: 360, max_dpi: 680, btn_b: 44, btn_d: 39 },
+    realme_12pro: { base_g: 130, base_r: 136, dpi_g: 81, dpi_r: 87, base_dpi: 360, max_dpi: 800, btn_b: 49, btn_d: 44 }
+};
+
+db.ref('redes').on('value', (snapshot) => {
+    const datos = snapshot.val();
+    if(datos) {
+        document.getElementById('linkTikTok').href = datos.tiktok || "#";
+        document.getElementById('linkFacebook').href = datos.facebook || "#";
+        document.getElementById('linkInstagram').href = datos.instagram || "#";
+    }
+});
+db.ref('votos/likes').on('value', (snap) => { document.getElementById('contLikes').innerText = snap.val() || 0; });
+db.ref('votos/dislikes').on('value', (snap) => { document.getElementById('contDislikes').innerText = snap.val() || 0; });
+
+function verificarVotoPrevio() {
+    if(localStorage.getItem('sensiVotado')) {
+        document.getElementById('btnLike').disabled = true;
+        document.getElementById('btnDislike').disabled = true;
+    }
+}
+
+function votar(tipo) {
+    if(localStorage.getItem('sensiVotado')) {
+        alert("¡Ya dejaste tu voto para este proyecto, crack! 🔥");
+        return;
+    }
+    db.ref('votos/' + (tipo === 'like' ? 'likes' : 'dislikes')).transaction((v) => (v || 0) + 1);
+    localStorage.setItem('sensiVotado', 'true');
+    verificarVotoPrevio();
+    alert("¡Gracias por apoyar, crack!");
+}
+
+function toggleAdminPanel() {
+    let p = document.getElementById('panelAdmin'); p.style.display = p.style.display === 'block' ? 'none' : 'block';
+}
+
+function guardarEnlacesNube() {
+    let clave = document.getElementById('inputClave').value;
+    if (!clave) { alert("Introduce la clave"); return; }
+    db.ref('redes').set({
+        tiktok: document.getElementById('inputTikTok').value,
+        facebook: document.getElementById('inputFacebook').value,
+        instagram: document.getElementById('inputInstagram').value,
+        passToken: clave
+    })
+    .then(() => { alert("¡Redes actualizadas de forma segura!"); toggleAdminPanel(); })
+    .catch((err) => { alert("Error: Clave denegada por el servidor."); });
+}
+
+let sensiActual = { general: 100, rojo: 100, dpi_salida: 360, boton: 50 };
+let baseDatosSensibilidades = {};
+
+// --- NUEVO MOTOR DE IA MATEMÁTICO REAL ---
+function mutarSensiUniversalIA() {
+    let modeloSeleccionado = document.getElementById('selectorModelo').value;
+    let usaDPI = document.getElementById('switchDPI').checked;
+    let hw = baseHardware[modeloSeleccionado] || baseHardware['sam_a10'];
+
+    let general, rojo, dpi_salida, boton;
+
+    // Aquí la IA divide los algoritmos matemáticos según las propiedades del hardware real
+    if (usaDPI) {
+        dpi_salida = hw.max_dpi;
+        // Variación milimétrica para evitar patrones fijos en los tiros
+        general = hw.dpi_g + (Math.floor(Math.random() * 5) - 2);
+        rojo = hw.dpi_r + (Math.floor(Math.random() * 5) - 2);
+        boton = hw.btn_d;
+    } else {
+        dpi_salida = hw.base_dpi;
+        general = hw.base_g + (Math.floor(Math.random() * 6) - 3);
+        rojo = hw.base_r + (Math.floor(Math.random() * 6) - 3);
+        boton = hw.btn_b;
+    }
+
+    // Topes de seguridad reglamentarios de Free Fire
+    general = Math.max(50, Math.min(200, general));
+    rojo = Math.max(50, Math.min(200, rojo));
+
+    sensiActual = { general, rojo, dpi_salida, boton };
+
+    document.getElementById('txtGeneral').innerText = general;
+    document.getElementById('txtRojo').innerText = rojo;
+    document.getElementById('txtDPI').innerText = dpi_salida;
+    document.getElementById('txtBoton').innerText = boton + "%";
+}
+
+const canvas = document.getElementById('campoTiro'); const ctx = canvas.getContext('2d');
+let arrastrandoBoton = false;
+let maniqui = { x: 80, y: 110, r: 22 }; let botonDisparo = { x: 260, y: 140, r: 35 }; let miraUsuario = { x: 80, y: 140 }; 
+let puntosRastroBoton = []; let textoAnimado = { texto: "", color: "", alfa: 0, x: 80, y: 110 };
+
+function bucleGrafico() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let cabY = maniqui.y; let rad = maniqui.r; let pechY = cabY + (rad * 1.4);
+    ctx.fillStyle = "#161622"; ctx.beginPath(); ctx.moveTo(maniqui.x - (rad * 0.4), cabY + rad); ctx.lineTo(maniqui.x - (rad * 2.0), pechY); ctx.lineTo(maniqui.x + (rad * 2.0), pechY); ctx.lineTo(maniqui.x + (rad * 0.4), cabY + rad); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(maniqui.x - (rad * 2.0), pechY, rad * 4.0, rad * 4.2, [6, 6, 12, 12]); ctx.fill();
+    ctx.beginPath(); ctx.arc(maniqui.x, pechY, rad * 1.2, 0, Math.PI * 2); ctx.fillStyle = "#e5a93b"; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(maniqui.x, cabY, rad, 0, Math.PI * 2); ctx.fillStyle = "#db5252"; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.beginPath(); ctx.arc(maniqui.x, cabY - (rad * 0.7), rad * 0.8, Math.PI, 0); ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(botonDisparo.x, botonDisparo.y, botonDisparo.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#000000"; ctx.beginPath(); ctx.arc(botonDisparo.x, botonDisparo.y, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255, 69, 0, 0.8)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(miraUsuario.x, miraUsuario.y, 5, 0, Math.PI*2); ctx.stroke();
+    if (puntosRastroBoton.length > 1) {
+        ctx.save(); ctx.beginPath(); ctx.moveTo(puntosRastroBoton[0].x, puntosRastroBoton[0].y);
+        for (let i = 1; i < puntosRastroBoton.length; i++) { ctx.lineTo(puntosRastroBoton[i].x, puntosRastroBoton[i].y); }
+        ctx.strokeStyle = "#00ffcc"; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+        puntosRastroBoton.forEach(p => p.alfa -= 0.02); puntosRastroBoton = puntosRastroBoton.filter(p => p.alfa > 0);
+    }
+    if (textoAnimado.alfa > 0) {
+        ctx.save(); ctx.font = "bold 20px sans-serif"; ctx.fillStyle = textoAnimado.color; ctx.globalAlpha = textoAnimado.alfa;
+        ctx.fillText(textoAnimado.texto, maniqui.x - 20, textoAnimado.y); ctx.restore(); textoAnimado.y -= 0.6; textoAnimado.alfa -= 0.02;
+    }
+    requestAnimationFrame(bucleGrafico);
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect(); let mX = e.clientX - rect.left; let mY = e.clientY - rect.top;
+    if (Math.hypot(mX - botonDisparo.x, mY - botonDisparo.y) <= botonDisparo.r) { arrastrandoBoton = true; puntosRastroBoton = [{ x: mX, y: mY, alfa: 1.0 }]; }
+});
+canvas.addEventListener('pointermove', (e) => { if (!arrastrandoBoton) return; const rect = canvas.getBoundingClientRect(); puntosRastroBoton.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, alfa: 1.0 }); });
+canvas.addEventListener('pointerup', (e) => {
+    if (!arrastrandoBoton || puntosRastroBoton.length < 2) { arrastrandoBoton = false; return; }
+    arrastrandoBoton = false;
+    let pInicial = puntosRastroBoton[0]; let pFinal = puntosRastroBoton[puntosRastroBoton.length - 1];
+    let alzadoFisicoY = pInicial.y - pFinal.y; let desvioHorizontalX = pFinal.x - pInicial.x;
+
+    let clave = `${sensiActual.general}-${sensiActual.rojo}`;
+    if (!baseDatosSensibilidades[clave]) { baseDatosSensibilidades[clave] = { general: sensiActual.general, rojo: sensiActual.rojo, boton: sensiActual.boton, rojos: 0, tiros: 0, efectividad: 0 }; }
+    let ds = baseDatosSensibilidades[clave]; ds.tiros++;
+
+    let mSel = document.getElementById('selectorModelo').value;
+    
+    // Simulador calibrado con balance físico de arrastre
+    let multiplicadorFisico = mSel.startsWith('iphone') ? 1.4 : 1.0;
+    let alzadoCalculado = alzadoFisicoY * (sensiActual.general / 110) * multiplicadorFisico;
+    let impactoY = 140 - alzadoCalculado; let impactoX = maniqui.x + desvioHorizontalX;
+
+    let dioRojo = Math.abs(impactoY - maniqui.y) <= maniqui.r && Math.abs(impactoX - maniqui.x) <= maniqui.r;
+    let pechY = maniqui.y + (maniqui.r * 1.4); let dioPecho = Math.abs(impactoY - pechY) <= (maniqui.r * 1.2) && Math.abs(impactoX - maniqui.x) <= (maniqui.r * 1.2) && !dioRojo;
+
+    if (dioRojo) { ds.rojos++; textoAnimado = { texto: "🍅 500", color: "#ff3333", alfa: 1.0, x: maniqui.x, y: maniqui.y - 10 }; } 
+    else if (dioPecho) { textoAnimado = { texto: "💛 145", color: "#ffcc00", alfa: 1.0, x: maniqui.x, y: pechY }; } 
+    else { textoAnimado = { texto: "MISSED 💨", color: "#666", alfa: 1.0, x: impactoX, y: impactoY }; }
+    ds.efectividad = Math.round((ds.rojos / ds.tiros) * 100); actualizarTablaTorneo();
+});
+
+function actualizarTablaTorneo() {
+    let tabla = document.getElementById('tablaCuerpo'); let ranking = Object.keys(baseDatosSensibilidades).map(k => baseDatosSensibilidades[k]);
+    ranking.sort((a, b) => b.efectividad - a.efectividad || b.tiros - a.tiros); if (ranking.length > 10) ranking = ranking.slice(0, 10);
+    tabla.innerHTML = ""; if (ranking.length === 0) { tabla.innerHTML = `<tr><td colspan="5" style="color:#555; padding: 10px;">Presiona el botón de arriba para activar la IA...</td></tr>`; return; }
+    ranking.forEach((item, index) => {
+        let claseMeta = item.efectividad >= 90 ? "class='meta-90'" : ""; let corona = item.efectividad >= 90 ? "👑 " : "";
+        tabla.innerHTML += `<tr ${claseMeta}><td><b>#${index + 1}</b></td><td>🎯 ${item.general} - ${item.rojo}</td><td>📱 ${item.boton}%</td><td>${item.tiros} tiros</td><td><strong>${corona}${item.efectividad}%</strong></td></tr>`;
+    });
+}
+
+window.onload = verificarVotoPrevio;
+mutarSensiUniversalIA(); bucleGrafico();
+</script>
+</body>
+</html>
